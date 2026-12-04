@@ -36,8 +36,7 @@ namespace iText.PdfCleanup {
         [NUnit.Framework.Test]
         public virtual void SetAspectRatioWithValue0IsOk() {
             CleanUpProperties properties = new CleanUpProperties();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => properties.SetOverlapRatio(0d)
-                );
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => properties.SetOverlapRatio(0d));
             NUnit.Framework.Assert.AreEqual(CleanupExceptionMessageConstant.OVERLAP_RATIO_SHOULD_BE_IN_RANGE, e.Message
                 );
         }
@@ -52,8 +51,7 @@ namespace iText.PdfCleanup {
         [NUnit.Framework.Test]
         public virtual void SetAspectRatioWithValueGreaterThan1ThrowsException() {
             CleanUpProperties properties = new CleanUpProperties();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => properties.SetOverlapRatio(1.1
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => properties.SetOverlapRatio(1.1));
             NUnit.Framework.Assert.AreEqual(CleanupExceptionMessageConstant.OVERLAP_RATIO_SHOULD_BE_IN_RANGE, e.Message
                 );
         }
@@ -61,8 +59,7 @@ namespace iText.PdfCleanup {
         [NUnit.Framework.Test]
         public virtual void SetAspectRatioWithValueLessThan0ThrowsException() {
             CleanUpProperties properties = new CleanUpProperties();
-            Exception e = NUnit.Framework.Assert.Catch(typeof(ArgumentException), () => properties.SetOverlapRatio(-0.1
-                ));
+            Exception e = NUnit.Framework.Assert.Catch<ArgumentException>(() => properties.SetOverlapRatio(-0.1));
             NUnit.Framework.Assert.AreEqual(CleanupExceptionMessageConstant.OVERLAP_RATIO_SHOULD_BE_IN_RANGE, e.Message
                 );
         }

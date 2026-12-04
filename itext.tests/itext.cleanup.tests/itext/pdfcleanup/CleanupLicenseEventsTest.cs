@@ -319,7 +319,7 @@ namespace iText.PdfCleanup {
 
         private static String CreateExpectedProducerLine(ConfirmedEventWrapper[] expectedEvents, String oldProducer
             ) {
-            IList<ConfirmedEventWrapper> listEvents = JavaUtil.ArraysAsList(expectedEvents);
+            IList<ConfirmedEventWrapper> listEvents = JavaUtil.ArraysAsList<ConfirmedEventWrapper>(expectedEvents);
             return ProducerBuilder.ModifyProducer(listEvents, oldProducer);
         }
 

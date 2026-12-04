@@ -189,8 +189,8 @@ namespace iText.PdfCleanup {
             }
             PdfTextArray tjShiftArray = null;
             if (removedTextShift != null) {
-                float tjShift = (float)(FontProgram.ConvertGlyphSpaceToTextSpace((float)removedTextShift) / (canvasGs.GetFontSize
-                    () * canvasGs.GetHorizontalScaling() / FontProgram.HORIZONTAL_SCALING_FACTOR));
+                float tjShift = (float)(FontProgram.ConvertGlyphSpaceToTextSpace((float)(float)removedTextShift) / (canvasGs
+                    .GetFontSize() * canvasGs.GetHorizontalScaling() / FontProgram.HORIZONTAL_SCALING_FACTOR));
                 tjShiftArray = new PdfTextArray();
                 tjShiftArray.Add(new PdfNumber(tjShift));
             }

@@ -123,7 +123,7 @@ namespace iText.PdfCleanup {
                 errorMessage += compareByContentResult;
             }
             if (!errorMessage.Equals("")) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -384,7 +384,7 @@ namespace iText.PdfCleanup {
                 errorMessage += compareByContentResult;
             }
             if (!errorMessage.Equals("")) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -454,7 +454,7 @@ namespace iText.PdfCleanup {
                 errorMessage += compareByContentResult;
             }
             if (!errorMessage.Equals("")) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -537,8 +537,8 @@ namespace iText.PdfCleanup {
                 using (PdfWriter writer = new PdfWriter(output)) {
                     using (PdfDocument pdfDocument = new PdfDocument(reader, writer)) {
                         pdfDocument.GetFirstPage().AddAnnotation(redactAnnotation);
-                        Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => PdfCleaner.CleanUpRedactAnnotations
-                            (pdfDocument));
+                        Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => PdfCleaner.CleanUpRedactAnnotations(pdfDocument
+                            ));
                         NUnit.Framework.Assert.AreEqual(CleanupExceptionMessageConstant.DEFAULT_APPEARANCE_NOT_FOUND, e.Message);
                     }
                 }
@@ -650,7 +650,7 @@ namespace iText.PdfCleanup {
             PdfDocument pdfDocument = new PdfDocument(new PdfReader(INPUT_PATH + "fontCleanup.pdf"));
             IList<iText.PdfCleanup.PdfCleanUpLocation> cleanUpLocations = JavaUtil.ArraysAsList(new iText.PdfCleanup.PdfCleanUpLocation
                 (1, new Rectangle(0, 0, 500, 500)));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => PdfCleaner.CleanUp(pdfDocument, cleanUpLocations
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => PdfCleaner.CleanUp(pdfDocument, cleanUpLocations
                 ));
             NUnit.Framework.Assert.AreEqual(CleanupExceptionMessageConstant.PDF_DOCUMENT_MUST_BE_OPENED_IN_STAMPING_MODE
                 , e.Message);
@@ -661,7 +661,7 @@ namespace iText.PdfCleanup {
             PdfDocument pdfDocument = new PdfDocument(new PdfWriter(new MemoryStream()));
             IList<iText.PdfCleanup.PdfCleanUpLocation> cleanUpLocations = JavaUtil.ArraysAsList(new iText.PdfCleanup.PdfCleanUpLocation
                 (1, new Rectangle(0, 0, 500, 500)));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => PdfCleaner.CleanUp(pdfDocument, cleanUpLocations
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => PdfCleaner.CleanUp(pdfDocument, cleanUpLocations
                 ));
             NUnit.Framework.Assert.AreEqual(CleanupExceptionMessageConstant.PDF_DOCUMENT_MUST_BE_OPENED_IN_STAMPING_MODE
                 , e.Message);
@@ -794,7 +794,7 @@ namespace iText.PdfCleanup {
             String errorMessage = cmpTool.CompareVisually(@out, cmp, OUTPUT_PATH, "diff_autoSweepCleanUpWithAdditionalLocationTest_"
                 );
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -833,8 +833,8 @@ namespace iText.PdfCleanup {
         [NUnit.Framework.Test]
         public virtual void CleanUpDocWithoutReaderTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfWriter(new MemoryStream()));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => PdfCleaner.CleanUpRedactAnnotations
-                (pdfDoc));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => PdfCleaner.CleanUpRedactAnnotations(pdfDoc)
+                );
             NUnit.Framework.Assert.AreEqual(CleanupExceptionMessageConstant.PDF_DOCUMENT_MUST_BE_OPENED_IN_STAMPING_MODE
                 , e.Message);
         }
@@ -842,8 +842,8 @@ namespace iText.PdfCleanup {
         [NUnit.Framework.Test]
         public virtual void CleanUpDocWithoutWriterTest() {
             PdfDocument pdfDoc = new PdfDocument(new PdfReader(INPUT_PATH + "emptyPdf.pdf"));
-            Exception e = NUnit.Framework.Assert.Catch(typeof(PdfException), () => PdfCleaner.CleanUpRedactAnnotations
-                (pdfDoc));
+            Exception e = NUnit.Framework.Assert.Catch<PdfException>(() => PdfCleaner.CleanUpRedactAnnotations(pdfDoc)
+                );
             NUnit.Framework.Assert.AreEqual(CleanupExceptionMessageConstant.PDF_DOCUMENT_MUST_BE_OPENED_IN_STAMPING_MODE
                 , e.Message);
         }
@@ -977,7 +977,7 @@ namespace iText.PdfCleanup {
             CompareTool cmpTool = new CompareTool();
             String errorMessage = cmpTool.CompareByContent(output, cmp, targetDir, diffPrefix + "_");
             if (errorMessage != null) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
     }

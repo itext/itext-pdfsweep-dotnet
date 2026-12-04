@@ -186,7 +186,7 @@ namespace iText.PdfCleanup {
                 (intersectionRectangle);
             double percentageOfOverlapping = intersectionArea / overlappedArea;
             float SMALL_VALUE_FOR_ROUNDING_ERRORS = 1e-5f;
-            return percentageOfOverlapping + SMALL_VALUE_FOR_ROUNDING_ERRORS > properties.GetOverlapRatio();
+            return percentageOfOverlapping + SMALL_VALUE_FOR_ROUNDING_ERRORS > (double)properties.GetOverlapRatio();
         }
 
 //\cond DO_NOT_DOCUMENT
@@ -405,9 +405,9 @@ namespace iText.PdfCleanup {
             Path resultPath = FilterFillPath(offsetedPath, ctm, PdfCanvasConstants.FillingRule.NONZERO_WINDING);
             // if path was not filtered, return original path
             if (resultPath == offsetedPath) {
-                return new Tuple2<Path, bool>(sourcePath, false);
+                return new Tuple2<Path, bool>(sourcePath, (bool)false);
             }
-            return new Tuple2<Path, bool>(resultPath, true);
+            return new Tuple2<Path, bool>(resultPath, (bool)true);
         }
 
         /// <summary>Returns whether the given TextRenderInfo object needs to be cleaned up.</summary>
@@ -529,7 +529,7 @@ namespace iText.PdfCleanup {
             }
             Point[] points = TransformPoints(imageCtm, false, new Point(0d, 0d), new Point(0d, 1d), new Point(1d, 0d), 
                 new Point(1d, 1d));
-            return Rectangle.CalculateBBox(JavaUtil.ArraysAsList(points));
+            return Rectangle.CalculateBBox(JavaUtil.ArraysAsList<Point>(points));
         }
 
         /// <summary>Transforms the given Rectangle into the image coordinate system which is [0,1]x[0,1] by default.</summary>
@@ -537,7 +537,7 @@ namespace iText.PdfCleanup {
             Point[] points = TransformPoints(imageCtm, true, new Point(rect.GetLeft(), rect.GetBottom()), new Point(rect
                 .GetLeft(), rect.GetTop()), new Point(rect.GetRight(), rect.GetBottom()), new Point(rect.GetRight(), rect
                 .GetTop()));
-            return Rectangle.CalculateBBox(JavaUtil.ArraysAsList(points));
+            return Rectangle.CalculateBBox(JavaUtil.ArraysAsList<Point>(points));
         }
 
         /// <summary>Filters image content using direct manipulation over PDF image samples stream.</summary>
@@ -780,7 +780,7 @@ namespace iText.PdfCleanup {
                 }
             }
             foreach (Point[] transfRectVertices in transfRectVerticesList) {
-                pointsList.AddAll(JavaUtil.ArraysAsList(transfRectVertices));
+                pointsList.AddAll(JavaUtil.ArraysAsList<Point>(transfRectVertices));
             }
             return new ClipperBridge(pointsList.ToArray(new Point[0]));
         }

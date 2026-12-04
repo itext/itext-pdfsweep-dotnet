@@ -932,7 +932,7 @@ namespace iText.PdfCleanup {
             }
             if (filteredImage != null) {
                 bool? imageMaskFlag = encounteredImage.GetImage().GetPdfObject().GetAsBool(PdfName.ImageMask);
-                if (imageMaskFlag != null && (bool)imageMaskFlag) {
+                if (imageMaskFlag != null && (bool)(bool)imageMaskFlag) {
                     filteredImage.MakeMask();
                 }
                 float[] ctm = PollNotAppliedCtm();
@@ -969,7 +969,7 @@ namespace iText.PdfCleanup {
             if (fill) {
                 Tuple2<Path, bool> filterResult = filter.FilterFillPath(path, path.GetRule());
                 fillPath = filterResult.GetFirst();
-                pathWasRedacted |= filterResult.GetSecond();
+                pathWasRedacted |= (bool)filterResult.GetSecond();
                 if (!fillPath.IsEmpty()) {
                     WriteNotAppliedGsParams(true, false);
                     OpenNotWrittenTags();
@@ -985,9 +985,9 @@ namespace iText.PdfCleanup {
             }
             if (stroke) {
                 Tuple2<Path, bool> strokePath = filter.FilterStrokePath(path);
-                pathWasRedacted |= strokePath.GetSecond();
+                pathWasRedacted |= (bool)strokePath.GetSecond();
                 if (!strokePath.GetFirst().IsEmpty()) {
-                    if (strokePath.GetSecond()) {
+                    if ((bool)strokePath.GetSecond()) {
                         // we pass stroke here as false, because stroke is transformed into fill. we don't need to set stroke color
                         WriteNotAppliedGsParams(false, false);
                         OpenNotWrittenTags();
@@ -1009,7 +1009,7 @@ namespace iText.PdfCleanup {
                 else {
                     Tuple2<Path, bool> filterResult = filter.FilterFillPath(path, path.GetClippingRule());
                     clippingPath = filterResult.GetFirst();
-                    pathWasRedacted |= filterResult.GetSecond();
+                    pathWasRedacted |= (bool)filterResult.GetSecond();
                 }
                 if (!clippingPath.IsEmpty()) {
                     WriteNotAppliedGsParams(false, false);

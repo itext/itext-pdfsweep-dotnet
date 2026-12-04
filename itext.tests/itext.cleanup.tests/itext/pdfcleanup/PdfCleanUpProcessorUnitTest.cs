@@ -188,7 +188,7 @@ namespace iText.PdfCleanup {
         }
 
         private static PdfArray CreatePdfArray(params PdfObject[] objects) {
-            return new PdfArray(JavaUtil.ArraysAsList(objects));
+            return new PdfArray(JavaUtil.ArraysAsList<PdfObject>(objects));
         }
 
         private static bool CreateAndCompareImages(PdfObject firstCs, PdfObject secondCs) {

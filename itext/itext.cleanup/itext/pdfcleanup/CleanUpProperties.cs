@@ -132,7 +132,7 @@ namespace iText.PdfCleanup {
                 this.overlapRatio = null;
                 return this;
             }
-            if (overlapRatio <= 0 || overlapRatio > 1) {
+            if ((double)overlapRatio <= 0 || (double)overlapRatio > 1) {
                 throw new ArgumentException(CleanupExceptionMessageConstant.OVERLAP_RATIO_SHOULD_BE_IN_RANGE);
             }
             this.overlapRatio = overlapRatio;

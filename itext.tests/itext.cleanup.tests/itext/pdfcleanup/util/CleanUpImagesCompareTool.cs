@@ -291,7 +291,7 @@ namespace iText.PdfCleanup.Util {
             private Rectangle GetImageBoundingBox(Matrix imageConcatMatrix) {
                 Point[] points = TransformPoints(imageConcatMatrix, false, new Point(0, 0), new Point(0, 1), new Point(1, 
                     0), new Point(1, 1));
-                return Rectangle.CalculateBBox(JavaUtil.ArraysAsList(points));
+                return Rectangle.CalculateBBox(JavaUtil.ArraysAsList<Point>(points));
             }
 
             private Point[] TransformPoints(Matrix transformationMatrix, bool inverse, params Point[] points) {

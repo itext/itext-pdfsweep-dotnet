@@ -421,7 +421,7 @@ namespace iText.PdfCleanup {
             modelCanvas.Add(p);
             if (repeat != null && repeat.GetValue()) {
                 bool hasFull = modelCanvas.GetRenderer().HasProperty(Property.FULL);
-                bool isFull = hasFull ? (bool)modelCanvas.GetRenderer().GetPropertyAsBoolean(Property.FULL) : false;
+                bool isFull = hasFull ? (bool)(bool)modelCanvas.GetRenderer().GetPropertyAsBoolean(Property.FULL) : false;
                 while (!isFull) {
                     p.Add(overlayText);
                     LayoutArea previousArea = modelCanvas.GetRenderer().GetCurrentArea().Clone();
@@ -431,7 +431,7 @@ namespace iText.PdfCleanup {
                         break;
                     }
                     hasFull = modelCanvas.GetRenderer().HasProperty(Property.FULL);
-                    isFull = hasFull ? (bool)modelCanvas.GetRenderer().GetPropertyAsBoolean(Property.FULL) : false;
+                    isFull = hasFull ? (bool)(bool)modelCanvas.GetRenderer().GetPropertyAsBoolean(Property.FULL) : false;
                 }
             }
             modelCanvas.GetRenderer().Flush();
@@ -462,7 +462,7 @@ namespace iText.PdfCleanup {
                 else {
                     switch (tokeniser.GetTokenType()) {
                         case PdfTokenizer.TokenType.Number: {
-                            currentArguments.Add(new PdfNumber(System.Convert.ToSingle(tokeniser.GetStringValue(), System.Globalization.CultureInfo.InvariantCulture
+                            currentArguments.Add(new PdfNumber((float)System.Convert.ToSingle(tokeniser.GetStringValue(), System.Globalization.CultureInfo.InvariantCulture
                                 )));
                             break;
                         }

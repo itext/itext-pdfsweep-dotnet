@@ -50,7 +50,7 @@ namespace iText.PdfCleanup.Images {
             String output = outputPath + "skewedGrayImage.pdf";
             String cmp = inputPath + "cmp_skewedGrayImage.pdf";
             Rectangle cleanupRegion = new Rectangle(150, 250, 100, 100);
-            NUnit.Framework.Assert.Catch(typeof(IndexOutOfRangeException), () => {
+            NUnit.Framework.Assert.Catch<IndexOutOfRangeException>(() => {
                 CleanFirstPageAndDrawCleanupRegion(cleanupRegion, input, output);
                 NUnit.Framework.Assert.IsNull(FindDifferencesBetweenOutputAndCmp(output, cmp));
             }

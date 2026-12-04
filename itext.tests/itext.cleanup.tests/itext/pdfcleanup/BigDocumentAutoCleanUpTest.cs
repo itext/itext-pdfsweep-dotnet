@@ -103,7 +103,7 @@ namespace iText.PdfCleanup {
                 errorMessage += compareByContentResult;
             }
             if (!errorMessage.Equals("")) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -128,7 +128,7 @@ namespace iText.PdfCleanup {
                 errorMessage += compareByContentResult;
             }
             if (!errorMessage.Equals("")) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
 
@@ -154,7 +154,7 @@ namespace iText.PdfCleanup {
                 errorMessage += compareByContentResult;
             }
             if (!errorMessage.Equals("")) {
-                NUnit.Framework.Assert.Fail(errorMessage);
+                iText.Test.JUnitAssertions.Fail<Object>(errorMessage);
             }
         }
     }

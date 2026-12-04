@@ -133,7 +133,7 @@ namespace iText.PdfCleanup {
                 String cmpFile = inputPath + "cmp_differentTextRenderInfo_" + DecimalFormatUtil.FormatNumber(ratio.Value, 
                     "#.000#") + "_redact.pdf";
                 using (PdfDocument pdfDoc = new PdfDocument(new PdfReader(inputFile), new PdfWriter(targetFile))) {
-                    if (ratio == 0d) {
+                    if ((double)ratio == 0d) {
                         cleanUpProperties.SetOverlapRatio(null);
                     }
                     else {

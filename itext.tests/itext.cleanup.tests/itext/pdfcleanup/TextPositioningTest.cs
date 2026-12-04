@@ -43,7 +43,7 @@ namespace iText.PdfCleanup {
                 textPositioning.WritePositionedText("T*", new List<PdfObject>(), new PdfArray(), canvasForTest);
             }
             catch (NullReferenceException) {
-                NUnit.Framework.Assert.Fail("We don't expect, that NPE will be thrown in this test!");
+                iText.Test.JUnitAssertions.Fail<Object>("We don't expect, that NPE will be thrown in this test!");
             }
             NUnit.Framework.Assert.AreEqual(0.0, canvasForTest.GetGraphicsState().GetLeading(), EPS);
         }
@@ -57,7 +57,7 @@ namespace iText.PdfCleanup {
                 textPositioning.WritePositionedText("'", new List<PdfObject>(), new PdfArray(), canvasForTest);
             }
             catch (NullReferenceException) {
-                NUnit.Framework.Assert.Fail("We don't expect, that NPE will be thrown in this test!");
+                iText.Test.JUnitAssertions.Fail<Object>("We don't expect, that NPE will be thrown in this test!");
             }
             NUnit.Framework.Assert.AreEqual(0.0, canvasForTest.GetGraphicsState().GetLeading(), EPS);
         }

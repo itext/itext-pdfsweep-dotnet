@@ -48,8 +48,8 @@ namespace iText.PdfCleanup {
                 IList<iText.PdfCleanup.PdfCleanUpLocation> cleanUpLocations = new List<iText.PdfCleanup.PdfCleanUpLocation
                     >();
                 cleanUpLocations.Add(new iText.PdfCleanup.PdfCleanUpLocation(1, pdfDoc.GetPage(1).GetPageSize(), null));
-                Exception exception = NUnit.Framework.Assert.Catch(typeof(PdfException), () => PdfCleaner.CleanUp(pdfDoc, 
-                    cleanUpLocations));
+                Exception exception = NUnit.Framework.Assert.Catch<PdfException>(() => PdfCleaner.CleanUp(pdfDoc, cleanUpLocations
+                    ));
                 NUnit.Framework.Assert.AreEqual(MessageFormatUtil.Format(KernelExceptionMessageConstant.FORM_XOBJECT_HAS_CIRCULAR_REFERENCES
                     , 12, 0), exception.Message);
             }
